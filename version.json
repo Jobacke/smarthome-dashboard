@@ -1,6 +1,6 @@
 {
-  "version": "1.0.7",
+  "version": "1.0.8",
   "updated": "2026-12-12",
   "app": "smarthome-dashboard",
-  "notes": "Neue kompakte Listenansicht (Umschalter Kacheln / Liste) inkl. direkter Raum- & Hub-Zuordnung pro Zeile"
+  "notes": "Tab 'Alle Räume' entfernt, 'Wohnung insgesamt' zu 'Wohnung' vereinfacht und Raum 'Flur' ergänzt (Suche durchsucht weiterhin alle Räume)"
 }

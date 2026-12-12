@@ -1,4 +1,4 @@
-const APP_VERSION_NUM = '1.0.7';
+const APP_VERSION_NUM = '1.0.8';
 const APP_VERSION = `v${APP_VERSION_NUM}`;
 const STORAGE_KEY = 'smarthome_dashboard_data_v2';
 const THEME_KEY = 'smarthome_dashboard_theme';
@@ -13,12 +13,13 @@ const HUB_OPTIONS = [
 
 const ROOMS = [
   { id: 'unassigned', name: 'Noch zuordnen', icon: '📥', defaultHub: 'Direkt Alexa', isInbox: true },
-  { id: 'wohnung', name: 'Wohnung insgesamt', icon: '🏠', defaultHub: 'Direkt Alexa' },
+  { id: 'wohnung', name: 'Wohnung', icon: '🏠', defaultHub: 'Direkt Alexa' },
   { id: 'wohnzimmer', name: 'Wohnzimmer', icon: '🛋️', defaultHub: 'SwitchBot Hub 2' },
   { id: 'wohlfuehlzimmer', name: 'Wohlfühlzimmer', icon: '✨', defaultHub: 'SwitchBot Hub Mini' },
   { id: 'kueche', name: 'Küche', icon: '🍳', defaultHub: 'Direkt Alexa' },
   { id: 'bad', name: 'Bad', icon: '🛁', defaultHub: 'Direkt Alexa' },
   { id: 'schlafzimmer', name: 'Schlafzimmer', icon: '🛏️', defaultHub: 'Direkt Alexa' },
+  { id: 'flur', name: 'Flur', icon: '🚪', defaultHub: 'Direkt Alexa' },
   { id: 'balkon', name: 'Balkon', icon: '🌿', defaultHub: 'Direkt Alexa' }
 ];
 
@@ -108,7 +109,7 @@ const DEFAULT_DATA = {
     {
       id: 'cmd-09',
       phrase: 'Alexa, reinige den Flur',
-      room: 'wohnung',
+      room: 'flur',
       hub: 'Direkt Alexa',
       scene: '',
       steps: '',
@@ -897,7 +898,7 @@ const DEFAULT_DATA = {
 
 // State
 let state = loadData();
-let activeRoom = 'all';
+let activeRoom = 'wohnung';
 let activeView = 'all';
 let activeLayout = localStorage.getItem(LAYOUT_KEY) || 'cards';
 let activeHub = 'all';
@@ -965,16 +966,7 @@ function matchesHub(item) {
 }
 
 function renderRoomBar() {
-  const totalCount =
-    (activeView !== 'remotes' ? state.commands.filter((c) => matchesHub(c) && matchesSearch(c, false)).length : 0) +
-    (activeView !== 'commands' ? state.remotes.filter((r) => matchesHub(r) && matchesSearch(r, true)).length : 0);
-
-  let html = `
-    <button class="room-pill ${activeRoom === 'all' ? 'active' : ''}" data-room="all">
-      <span>📋 Alle Räume</span>
-      <span class="room-count">${totalCount}</span>
-    </button>
-  `;
+  let html = '';
 
   for (const room of ROOMS) {
     const cmdCount = activeView !== 'remotes'
@@ -1122,7 +1114,7 @@ function renderRemoteListRow(rem) {
 function renderDashboard() {
   renderRoomBar();
 
-  const roomsToShow = activeRoom === 'all' ? ROOMS : ROOMS.filter((r) => r.id === activeRoom);
+  const roomsToShow = searchQuery ? ROOMS : ROOMS.filter((r) => r.id === activeRoom);
   let html = '';
 
   for (const room of roomsToShow) {
@@ -1133,11 +1125,8 @@ function renderDashboard() {
       ? state.remotes.filter((r) => r.room === room.id && matchesHub(r) && matchesSearch(r, true))
       : [];
 
-    // Hide empty inbox always, and hide empty rooms when actively searching or filtering by hub
-    if (room.isInbox && cmds.length === 0 && rems.length === 0 && activeRoom !== 'unassigned') {
-      continue;
-    }
-    if ((searchQuery || activeHub !== 'all') && cmds.length === 0 && rems.length === 0 && activeRoom === 'all') {
+    // Hide empty rooms when searching across all rooms
+    if (searchQuery && cmds.length === 0 && rems.length === 0) {
       continue;
     }
 
