@@ -1,4 +1,5 @@
-const APP_VERSION = 'v1.0.4';
+const APP_VERSION_NUM = '1.0.5';
+const APP_VERSION = `v${APP_VERSION_NUM}`;
 const STORAGE_KEY = 'smarthome_dashboard_data_v1';
 const THEME_KEY = 'smarthome_dashboard_theme';
 
@@ -817,6 +818,40 @@ function bindEvents() {
   });
 }
 
+// Version Update Check (matches Projekt-Atlas)
+async function applyUpdateAndReload() {
+  try {
+    if ('caches' in window) {
+      const keys = await caches.keys();
+      await Promise.all(keys.map((k) => caches.delete(k)));
+    }
+    if ('serviceWorker' in navigator) {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(regs.map((r) => r.update().catch(() => {})));
+    }
+  } catch {}
+  const u = new URL(window.location.href);
+  u.searchParams.set('_r', String(Date.now()));
+  window.location.replace(u.toString());
+}
+
+async function checkForUpdate(manual = false) {
+  try {
+    const res = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const info = await res.json();
+    const remoteVer = info && typeof info.version === 'string' ? info.version.trim() : '';
+    if (remoteVer && remoteVer !== APP_VERSION_NUM) {
+      showToast(`Neue Version v${remoteVer} gefunden – wird geladen…`);
+      setTimeout(applyUpdateAndReload, 500);
+    } else if (manual) {
+      showToast(`✓ SmartHome Dashboard ${APP_VERSION} ist aktuell!`);
+    }
+  } catch {
+    if (manual) showToast(`Installiert: ${APP_VERSION} (Update-Check offline nicht möglich)`);
+  }
+}
+
 // Register Service Worker
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
@@ -825,9 +860,22 @@ if ('serviceWorker' in navigator) {
 }
 
 // Init
-document.getElementById('header-version').textContent = APP_VERSION;
-document.getElementById('footer-version').textContent = APP_VERSION;
+const headerVerEl = document.getElementById('header-version');
+const footerVerEl = document.getElementById('footer-version');
+[headerVerEl, footerVerEl].forEach((node) => {
+  if (!node) return;
+  node.textContent = APP_VERSION;
+  node.style.cursor = 'pointer';
+  node.addEventListener('click', () => checkForUpdate(true));
+  node.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      checkForUpdate(true);
+    }
+  });
+});
 initTheme();
 populateRoomSelects();
 bindEvents();
 renderDashboard();
+setTimeout(() => checkForUpdate(false), 2500);

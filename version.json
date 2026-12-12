@@ -1,6 +1,6 @@
 {
-  "version": "1.0.4",
+  "version": "1.0.5",
   "updated": "2026-12-12",
   "app": "smarthome-dashboard",
-  "notes": "Einheitliches Brushed-Titanium-Metallic-Icon mit 3D-Gunmetal-Lünette, Leuchtring & Präzisions-Skala (1024/512/192/180 px PNGs für Mac-Dock & iPhone)"
+  "notes": "Klickbares Versionsbadge in Header & Footer prüft und lädt neue Versionen sofort (inkl. Cache-Leerung & Auto-Check)"
 }
