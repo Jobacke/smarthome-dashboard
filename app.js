@@ -1,4 +1,4 @@
-const APP_VERSION = 'v1.0.1';
+const APP_VERSION = 'v1.0.2';
 const STORAGE_KEY = 'smarthome_dashboard_data_v1';
 const THEME_KEY = 'smarthome_dashboard_theme';
 
