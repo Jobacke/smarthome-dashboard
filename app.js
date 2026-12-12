@@ -1,6 +1,6 @@
-const APP_VERSION_NUM = '1.0.5';
+const APP_VERSION_NUM = '1.0.6';
 const APP_VERSION = `v${APP_VERSION_NUM}`;
-const STORAGE_KEY = 'smarthome_dashboard_data_v1';
+const STORAGE_KEY = 'smarthome_dashboard_data_v2';
 const THEME_KEY = 'smarthome_dashboard_theme';
 
 const HUB_OPTIONS = [
@@ -23,85 +23,790 @@ const ROOMS = [
 
 const DEFAULT_DATA = {
   commands: [
+    /* ===================== WOHNUNG INSGESAMT ===================== */
     {
-      id: 'cmd-wz-atv-on',
-      phrase: 'Alexa, Apple TV an',
+      id: 'cmd-01',
+      phrase: 'Alexa, guten Morgen',
+      room: 'wohnung',
+      hub: 'Direkt Alexa',
+      scene: '',
+      steps: '',
+      remotes: [],
+      note: 'Morgen-Routine'
+    },
+    {
+      id: 'cmd-02',
+      phrase: '⏰ Licht bei Sonnenuntergang',
+      room: 'wohnung',
+      hub: 'Direkt Alexa',
+      scene: '',
+      steps: 'Automatischer Zeitplan bei Sonnenuntergang',
+      remotes: [],
+      note: 'Zeitgesteuerte Routine (kein Sprachbefehl nötig)'
+    },
+    {
+      id: 'cmd-03',
+      phrase: '🏠 Morgen-Briefing',
+      room: 'wohnung',
+      hub: 'Direkt Alexa',
+      scene: '',
+      steps: 'Smart-Home-Auslöser',
+      remotes: [],
+      note: 'Ausgelöst durch Smart-Home-Ereignis'
+    },
+    {
+      id: 'cmd-04',
+      phrase: 'Alexa, schalte alle Lichter an',
+      room: 'wohnung',
+      hub: 'Direkt Alexa',
+      scene: '',
+      steps: '',
+      remotes: [],
+      note: ''
+    },
+    {
+      id: 'cmd-05',
+      phrase: 'Alexa, schalte alle Lichter aus',
+      room: 'wohnung',
+      hub: 'Direkt Alexa',
+      scene: '',
+      steps: '',
+      remotes: [],
+      note: ''
+    },
+    {
+      id: 'cmd-06',
+      phrase: 'Alexa, schalte alles aus',
+      room: 'wohnung',
+      hub: 'Direkt Alexa',
+      scene: '',
+      steps: '',
+      remotes: [],
+      note: ''
+    },
+    {
+      id: 'cmd-07',
+      phrase: 'Alexa, wir möchten ins Bett gehen',
+      room: 'wohnung',
+      hub: 'Direkt Alexa',
+      scene: '',
+      steps: '',
+      remotes: [],
+      note: 'Abend-/Schlafenszeit-Routine'
+    },
+    {
+      id: 'cmd-08',
+      phrase: 'Alexa, fahre zurück zur Station',
+      room: 'wohnung',
+      hub: 'Direkt Alexa',
+      scene: '',
+      steps: '',
+      remotes: [],
+      note: 'Saugroboter zurück zur Ladestation'
+    },
+    {
+      id: 'cmd-09',
+      phrase: 'Alexa, reinige den Flur',
+      room: 'wohnung',
+      hub: 'Direkt Alexa',
+      scene: '',
+      steps: '',
+      remotes: [],
+      note: 'Saugroboter: Flur'
+    },
+
+    /* ===================== WOHNZIMMER ===================== */
+    {
+      id: 'cmd-10',
+      phrase: 'Alexa, schalte Apple TV an',
       room: 'wohnzimmer',
       hub: 'SwitchBot Hub 2',
       scene: 'Apple TV an',
-      steps: 'Apple TV an → LG an → Quelle → Quelle → 3–4 Sek. warten (HDMI 3 aktiv)',
+      steps: 'Apple TV an → LG an → Quelle → Quelle → 3–4 Sek. warten (HDMI 3)',
       remotes: ['Apple TV', 'LG Apple', 'Samsung HW 5500'],
       note: 'Samsung HW 5500 Soundbar schaltet sich über den LG automatisch mit ein.'
     },
     {
-      id: 'cmd-wz-atv-off',
-      phrase: 'Alexa, Apple TV aus',
+      id: 'cmd-11',
+      phrase: 'Alexa, schalte Apple TV aus',
       room: 'wohnzimmer',
       hub: 'SwitchBot Hub 2',
       scene: 'Apple TV aus',
-      steps: 'Apple TV Menü (stoppt Wiedergabe) → LG Apple Ein/Aus',
+      steps: 'Apple TV Menü → LG Apple Ein/Aus',
       remotes: ['Apple TV', 'LG Apple', 'Samsung HW 5500'],
-      note: 'Soundbar geht mit dem LG aus; Apple TV geht nach 15 Min. automatisch in den Ruhezustand.'
+      note: 'Soundbar geht mit dem LG aus; Apple TV schläft nach 15 Min. automatisch.'
     },
     {
-      id: 'cmd-wf-mac-toggle',
-      phrase: 'Alexa, Bildschirm an / aus',
+      id: 'cmd-12',
+      phrase: 'Alexa, schalte den Fernseher an',
+      room: 'wohnzimmer',
+      hub: 'SwitchBot Hub 2',
+      scene: '',
+      steps: '',
+      remotes: ['LG', 'Samsung HW 5500', 'Sky Q'],
+      note: ''
+    },
+    {
+      id: 'cmd-13',
+      phrase: 'Alexa, schalte den Fernseher aus',
+      room: 'wohnzimmer',
+      hub: 'SwitchBot Hub 2',
+      scene: '',
+      steps: '',
+      remotes: ['LG', 'Samsung HW 5500'],
+      note: ''
+    },
+    {
+      id: 'cmd-14',
+      phrase: 'Alexa, zurück zum Fernsehen',
+      room: 'wohnzimmer',
+      hub: 'SwitchBot Hub 2',
+      scene: '',
+      steps: '',
+      remotes: ['LG', 'Sky Q'],
+      note: ''
+    },
+    {
+      id: 'cmd-15',
+      phrase: 'Alexa, schalte Netflix an',
+      room: 'wohnzimmer',
+      hub: 'SwitchBot Hub 2',
+      scene: '',
+      steps: '',
+      remotes: ['LG'],
+      note: ''
+    },
+    {
+      id: 'cmd-16',
+      phrase: 'Alexa, schalte ARD ein',
+      room: 'wohnzimmer',
+      hub: 'SwitchBot Hub 2',
+      scene: '',
+      steps: '',
+      remotes: ['Sky Sender'],
+      note: 'TV-Senderwahl'
+    },
+    {
+      id: 'cmd-17',
+      phrase: 'Alexa, schalte ZDF an',
+      room: 'wohnzimmer',
+      hub: 'SwitchBot Hub 2',
+      scene: '',
+      steps: '',
+      remotes: ['Sky Sender'],
+      note: 'TV-Senderwahl'
+    },
+    {
+      id: 'cmd-18',
+      phrase: 'Alexa, schalte BR an',
+      room: 'wohnzimmer',
+      hub: 'SwitchBot Hub 2',
+      scene: '',
+      steps: '',
+      remotes: ['Sky Sender'],
+      note: 'TV-Senderwahl'
+    },
+    {
+      id: 'cmd-19',
+      phrase: 'Alexa, schalte NDR an',
+      room: 'wohnzimmer',
+      hub: 'SwitchBot Hub 2',
+      scene: '',
+      steps: '',
+      remotes: ['Sky Sender'],
+      note: 'TV-Senderwahl'
+    },
+    {
+      id: 'cmd-20',
+      phrase: 'Alexa, schalte Dreisat an',
+      room: 'wohnzimmer',
+      hub: 'SwitchBot Hub 2',
+      scene: '',
+      steps: '',
+      remotes: ['Sky Sender'],
+      note: 'TV-Senderwahl'
+    },
+    {
+      id: 'cmd-21',
+      phrase: 'Alexa, schalte RTL an',
+      room: 'wohnzimmer',
+      hub: 'SwitchBot Hub 2',
+      scene: '',
+      steps: '',
+      remotes: ['Sky Sender'],
+      note: 'TV-Senderwahl'
+    },
+    {
+      id: 'cmd-22',
+      phrase: 'Alexa, schalte Sat Eins an',
+      room: 'wohnzimmer',
+      hub: 'SwitchBot Hub 2',
+      scene: '',
+      steps: '',
+      remotes: ['Sky Sender'],
+      note: 'TV-Senderwahl'
+    },
+    {
+      id: 'cmd-23',
+      phrase: 'Alexa, schalte das Licht im Wohnzimmer hell an',
+      room: 'wohnzimmer',
+      hub: 'Direkt Alexa',
+      scene: '',
+      steps: '',
+      remotes: [],
+      note: ''
+    },
+    {
+      id: 'cmd-24',
+      phrase: 'Alexa, schalte das Licht im Wohnzimmer dunkel an',
+      room: 'wohnzimmer',
+      hub: 'Direkt Alexa',
+      scene: '',
+      steps: '',
+      remotes: [],
+      note: ''
+    },
+    {
+      id: 'cmd-25',
+      phrase: 'Alexa, schalte das Licht im Wohnzimmer aus',
+      room: 'wohnzimmer',
+      hub: 'Direkt Alexa',
+      scene: '',
+      steps: '',
+      remotes: [],
+      note: ''
+    },
+    {
+      id: 'cmd-26',
+      phrase: 'Alexa, schalte das Licht zum Fernsehen an',
+      room: 'wohnzimmer',
+      hub: 'Direkt Alexa',
+      scene: '',
+      steps: '',
+      remotes: [],
+      note: ''
+    },
+    {
+      id: 'cmd-27',
+      phrase: 'Alexa, schalte das Licht zum Fernsehen aus',
+      room: 'wohnzimmer',
+      hub: 'Direkt Alexa',
+      scene: '',
+      steps: '',
+      remotes: [],
+      note: ''
+    },
+    {
+      id: 'cmd-28',
+      phrase: 'Alexa, schalte das Licht zum Lesen an',
+      room: 'wohnzimmer',
+      hub: 'Direkt Alexa',
+      scene: '',
+      steps: '',
+      remotes: [],
+      note: ''
+    },
+    {
+      id: 'cmd-29',
+      phrase: 'Alexa, schalte das Licht zum Lesen aus',
+      room: 'wohnzimmer',
+      hub: 'Direkt Alexa',
+      scene: '',
+      steps: '',
+      remotes: [],
+      note: ''
+    },
+    {
+      id: 'cmd-30',
+      phrase: 'Alexa, schalte das Licht zum Essen an',
+      room: 'wohnzimmer',
+      hub: 'Direkt Alexa',
+      scene: '',
+      steps: '',
+      remotes: [],
+      note: ''
+    },
+    {
+      id: 'cmd-31',
+      phrase: 'Alexa, schalte das Licht zum Essen aus',
+      room: 'wohnzimmer',
+      hub: 'Direkt Alexa',
+      scene: '',
+      steps: '',
+      remotes: [],
+      note: ''
+    },
+    {
+      id: 'cmd-32',
+      phrase: 'Alexa, reinige das Wohnzimmer',
+      room: 'wohnzimmer',
+      hub: 'Direkt Alexa',
+      scene: '',
+      steps: '',
+      remotes: [],
+      note: 'Saugroboter: Wohnzimmer'
+    },
+
+    /* ===================== WOHLFÜHLZIMMER ===================== */
+    {
+      id: 'cmd-33',
+      phrase: 'Alexa, schalte den Monitor an',
       room: 'wohlfuehlzimmer',
       hub: 'SwitchBot Hub Mini',
       scene: 'Bildschirm an',
-      steps: 'PEAQ TV Ein/Aus',
+      steps: 'PEAQ TV → Ein/Aus',
       remotes: ['PEAQ TV'],
-      note: 'Zweiter Bildschirm für den Mac – parkt nach Apple TV immer automatisch auf dem Mac-Eingang.'
+      note: 'Zweiter Mac-Bildschirm (parkt immer auf dem Mac-Eingang).'
     },
     {
-      id: 'cmd-wf-atv-on',
-      phrase: 'Alexa, Apple TV Wohlfühlzimmer an',
+      id: 'cmd-34',
+      phrase: 'Alexa, schalte den Monitor aus',
       room: 'wohlfuehlzimmer',
       hub: 'SwitchBot Hub Mini',
-      scene: 'Apple TV Wohlfühlzimmer an',
-      steps: 'Remote Apple TV Wohlfühlzimmer → Menü (HDMI-CEC schaltet PEAQ ein & wählt HDMI)',
+      scene: 'Bildschirm aus',
+      steps: 'PEAQ TV → Ein/Aus',
+      remotes: ['PEAQ TV'],
+      note: ''
+    },
+    {
+      id: 'cmd-35',
+      phrase: 'Alexa, Monitor Eingang wechseln',
+      room: 'wohlfuehlzimmer',
+      hub: 'SwitchBot Hub Mini',
+      scene: 'Quelle wechseln',
+      steps: 'PEAQ TV → Quelle',
+      remotes: ['PEAQ TV'],
+      note: 'Wechselt direkt zwischen Apple TV und Mac-Eingang.'
+    },
+    {
+      id: 'cmd-36',
+      phrase: 'Alexa, schalte Netflix im Wohlfühlzimmer an',
+      room: 'wohlfuehlzimmer',
+      hub: 'SwitchBot Hub Mini',
+      scene: '',
+      steps: 'Remote Apple TV Wohlfühlzimmer → Menü (HDMI-CEC weckt PEAQ)',
       remotes: ['Remote Apple TV Wohlfühlzimmer', 'PEAQ TV'],
-      note: 'Apple TV 4. Gen weckt den PEAQ per HDMI-CEC automatisch mit auf.'
+      note: 'Apple TV 4. Gen schaltet den PEAQ per HDMI-CEC automatisch mit ein.'
     },
     {
-      id: 'cmd-wf-atv-off',
-      phrase: 'Alexa, Apple TV Wohlfühlzimmer aus',
+      id: 'cmd-37',
+      phrase: 'Alexa, schalte Netflix im Wohlfühlzimmer aus',
       room: 'wohlfuehlzimmer',
       hub: 'SwitchBot Hub Mini',
-      scene: 'Apple TV Wohlfühlzimmer aus',
-      steps: 'Apple TV Menü → PEAQ Quelle (zurück auf Mac) → Pause → PEAQ Ein/Aus',
+      scene: '',
+      steps: 'Apple TV Menü → PEAQ Quelle (zurück auf Mac) → PEAQ Ein/Aus',
       remotes: ['Remote Apple TV Wohlfühlzimmer', 'PEAQ TV'],
-      note: 'Park-Trick: PEAQ wird vor dem Ausschalten wieder auf den Mac-Eingang geschaltet.'
+      note: 'Park-Trick: PEAQ parkt danach wieder auf dem Mac-Eingang.'
     },
     {
-      id: 'cmd-wf-light-100',
-      phrase: 'Alexa, Deckenlicht an (100 %)',
+      id: 'cmd-38',
+      phrase: 'Alexa, schalte die Deckenleuchte an',
       room: 'wohlfuehlzimmer',
       hub: 'SwitchBot Hub Mini',
-      scene: 'Deckenlicht 100 %',
+      scene: '',
       steps: 'Fernbedienung Deckenleuchte → 100 %',
       remotes: ['Fernbedienung Deckenleuchte'],
-      note: 'Eindeutiger Ein-Befehl (schaltet auch aus dem Aus-Zustand direkt auf 100 %).'
+      note: 'Eindeutiger Ein-Befehl (100 %).'
     },
     {
-      id: 'cmd-wf-light-50',
-      phrase: 'Alexa, Deckenlicht 50 Prozent',
+      id: 'cmd-39',
+      phrase: 'Alexa, schalte die Deckenleuchte gedimmt an',
       room: 'wohlfuehlzimmer',
       hub: 'SwitchBot Hub Mini',
-      scene: 'Deckenlicht 50 %',
+      scene: '',
       steps: 'Fernbedienung Deckenleuchte → 50 %',
       remotes: ['Fernbedienung Deckenleuchte'],
-      note: 'Eindeutiger Befehl – schaltet direkt auf 50 % Helligkeit.'
+      note: 'Eindeutiger Ein-Befehl (50 %).'
     },
     {
-      id: 'cmd-wf-light-off',
-      phrase: 'Alexa, Deckenlicht aus',
+      id: 'cmd-40',
+      phrase: 'Alexa, schalte die Deckenleuchte aus',
       room: 'wohlfuehlzimmer',
       hub: 'SwitchBot Hub Mini',
-      scene: 'Deckenlicht aus',
+      scene: '',
       steps: 'Fernbedienung Deckenleuchte → 50 % → Ein/Aus',
       remotes: ['Fernbedienung Deckenleuchte'],
-      note: 'Garantiert immer aus – egal ob das Licht vorher an oder aus war.'
+      note: 'Garantiert immer aus.'
+    },
+    {
+      id: 'cmd-41',
+      phrase: 'Alexa, schalte das Licht im Wohlfühlzimmer an',
+      room: 'wohlfuehlzimmer',
+      hub: 'Direkt Alexa',
+      scene: '',
+      steps: '',
+      remotes: [],
+      note: ''
+    },
+    {
+      id: 'cmd-42',
+      phrase: 'Alexa, schalte das Licht im Wohlfühlzimmer aus',
+      room: 'wohlfuehlzimmer',
+      hub: 'Direkt Alexa',
+      scene: '',
+      steps: '',
+      remotes: [],
+      note: ''
+    },
+    {
+      id: 'cmd-43',
+      phrase: 'Alexa, schalte das Licht im Wohlfühlzimmer hell an',
+      room: 'wohlfuehlzimmer',
+      hub: 'Direkt Alexa',
+      scene: '',
+      steps: '',
+      remotes: [],
+      note: ''
+    },
+    {
+      id: 'cmd-44',
+      phrase: 'Alexa, schalte das Licht im Wohlfühlzimmer dunkel an',
+      room: 'wohlfuehlzimmer',
+      hub: 'Direkt Alexa',
+      scene: '',
+      steps: '',
+      remotes: [],
+      note: ''
+    },
+    {
+      id: 'cmd-45',
+      phrase: 'Alexa, schalte das Licht zum Lesen im Wohlfühlzimmer an',
+      room: 'wohlfuehlzimmer',
+      hub: 'Direkt Alexa',
+      scene: '',
+      steps: '',
+      remotes: [],
+      note: ''
+    },
+    {
+      id: 'cmd-46',
+      phrase: 'Alexa, schalte das Officelicht ein',
+      room: 'wohlfuehlzimmer',
+      hub: 'Direkt Alexa',
+      scene: '',
+      steps: '',
+      remotes: [],
+      note: ''
+    },
+    {
+      id: 'cmd-47',
+      phrase: 'Alexa, starte das Training',
+      room: 'wohlfuehlzimmer',
+      hub: 'Direkt Alexa',
+      scene: '',
+      steps: '',
+      remotes: [],
+      note: ''
+    },
+    {
+      id: 'cmd-48',
+      phrase: 'Alexa, starte das Training und den Monitor',
+      room: 'wohlfuehlzimmer',
+      hub: 'SwitchBot Hub Mini',
+      scene: '',
+      steps: '',
+      remotes: ['PEAQ TV'],
+      note: ''
+    },
+    {
+      id: 'cmd-49',
+      phrase: 'Alexa, beende das Training',
+      room: 'wohlfuehlzimmer',
+      hub: 'Direkt Alexa',
+      scene: '',
+      steps: '',
+      remotes: [],
+      note: ''
+    },
+    {
+      id: 'cmd-50',
+      phrase: 'Alexa, reinige das Wohlfühlzimmer',
+      room: 'wohlfuehlzimmer',
+      hub: 'Direkt Alexa',
+      scene: '',
+      steps: '',
+      remotes: [],
+      note: 'Saugroboter: Wohlfühlzimmer'
+    },
+
+    /* ===================== KÜCHE ===================== */
+    {
+      id: 'cmd-51',
+      phrase: 'Alexa, schalte das Licht in der Küche an',
+      room: 'kueche',
+      hub: 'Direkt Alexa',
+      scene: '',
+      steps: '',
+      remotes: [],
+      note: ''
+    },
+    {
+      id: 'cmd-52',
+      phrase: 'Alexa, schalte das Licht in der Küche aus',
+      room: 'kueche',
+      hub: 'Direkt Alexa',
+      scene: '',
+      steps: '',
+      remotes: [],
+      note: ''
+    },
+    {
+      id: 'cmd-53',
+      phrase: 'Alexa, schalte alle Lichter in der Küche aus',
+      room: 'kueche',
+      hub: 'Direkt Alexa',
+      scene: '',
+      steps: '',
+      remotes: [],
+      note: ''
+    },
+    {
+      id: 'cmd-54',
+      phrase: 'Alexa, reinige die Küche',
+      room: 'kueche',
+      hub: 'Direkt Alexa',
+      scene: '',
+      steps: '',
+      remotes: [],
+      note: 'Saugroboter: Küche'
+    },
+
+    /* ===================== BAD ===================== */
+    {
+      id: 'cmd-55',
+      phrase: 'Alexa, schalte das Licht im Bad an',
+      room: 'bad',
+      hub: 'Direkt Alexa',
+      scene: '',
+      steps: '',
+      remotes: [],
+      note: ''
+    },
+    {
+      id: 'cmd-56',
+      phrase: 'Alexa, schalte das Licht im Bad aus',
+      room: 'bad',
+      hub: 'Direkt Alexa',
+      scene: '',
+      steps: '',
+      remotes: [],
+      note: ''
+    },
+    {
+      id: 'cmd-57',
+      phrase: 'Alexa, schalte das Licht im Bad gedimmt an',
+      room: 'bad',
+      hub: 'Direkt Alexa',
+      scene: '',
+      steps: '',
+      remotes: [],
+      note: ''
+    },
+    {
+      id: 'cmd-58',
+      phrase: 'Alexa, schalte das Licht zum Baden an',
+      room: 'bad',
+      hub: 'Direkt Alexa',
+      scene: '',
+      steps: '',
+      remotes: [],
+      note: ''
+    },
+    {
+      id: 'cmd-59',
+      phrase: 'Alexa, reinige das Bad',
+      room: 'bad',
+      hub: 'Direkt Alexa',
+      scene: '',
+      steps: '',
+      remotes: [],
+      note: 'Saugroboter: Bad'
+    },
+    {
+      id: 'cmd-60',
+      phrase: 'Alexa, reinige die Toilette',
+      room: 'bad',
+      hub: 'Direkt Alexa',
+      scene: '',
+      steps: '',
+      remotes: [],
+      note: 'Saugroboter: Toilette'
+    },
+
+    /* ===================== SCHLAFZIMMER ===================== */
+    {
+      id: 'cmd-61',
+      phrase: 'Alexa, schalte das Licht im Schlafzimmer an',
+      room: 'schlafzimmer',
+      hub: 'Direkt Alexa',
+      scene: '',
+      steps: '',
+      remotes: [],
+      note: ''
+    },
+    {
+      id: 'cmd-62',
+      phrase: 'Alexa, schalte das Licht im Schlafzimmer aus',
+      room: 'schlafzimmer',
+      hub: 'Direkt Alexa',
+      scene: '',
+      steps: '',
+      remotes: [],
+      note: ''
+    },
+    {
+      id: 'cmd-63',
+      phrase: 'Alexa, schalte das Licht im Schlafzimmer gedimmt an',
+      room: 'schlafzimmer',
+      hub: 'Direkt Alexa',
+      scene: '',
+      steps: '',
+      remotes: [],
+      note: ''
+    },
+    {
+      id: 'cmd-64',
+      phrase: 'Alexa, reinige das Schlafzimmer',
+      room: 'schlafzimmer',
+      hub: 'Direkt Alexa',
+      scene: '',
+      steps: '',
+      remotes: [],
+      note: 'Saugroboter: Schlafzimmer'
+    },
+
+    /* ===================== BALKON ===================== */
+    {
+      id: 'cmd-65',
+      phrase: 'Alexa, schalte das Licht auf dem Balkon an',
+      room: 'balkon',
+      hub: 'Direkt Alexa',
+      scene: '',
+      steps: '',
+      remotes: [],
+      note: ''
+    },
+    {
+      id: 'cmd-66',
+      phrase: 'Alexa, schalte das Licht auf dem Balkon aus',
+      room: 'balkon',
+      hub: 'Direkt Alexa',
+      scene: '',
+      steps: '',
+      remotes: [],
+      note: ''
+    },
+    {
+      id: 'cmd-67',
+      phrase: 'Alexa, schalte das Licht auf dem Balkon gedimmt an',
+      room: 'balkon',
+      hub: 'Direkt Alexa',
+      scene: '',
+      steps: '',
+      remotes: [],
+      note: ''
+    },
+    {
+      id: 'cmd-68',
+      phrase: 'Alexa, schalte das Licht auf dem Balkon dunkel an',
+      room: 'balkon',
+      hub: 'Direkt Alexa',
+      scene: '',
+      steps: '',
+      remotes: [],
+      note: ''
+    },
+    {
+      id: 'cmd-69',
+      phrase: 'Alexa, reinige den Balkon',
+      room: 'balkon',
+      hub: 'Direkt Alexa',
+      scene: '',
+      steps: '',
+      remotes: [],
+      note: 'Saugroboter: Balkon'
+    },
+
+    /* ===================== NOCH ZUORDNEN (8 UNKLARE) ===================== */
+    {
+      id: 'cmd-70',
+      phrase: 'Alexa, schalte das Arbeitslicht an',
+      room: 'unassigned',
+      hub: 'Direkt Alexa',
+      scene: '',
+      steps: '',
+      remotes: [],
+      note: 'Bitte per Dropdown dem passenden Raum zuordnen'
+    },
+    {
+      id: 'cmd-71',
+      phrase: 'Alexa, schalte das Arbeitslicht aus',
+      room: 'unassigned',
+      hub: 'Direkt Alexa',
+      scene: '',
+      steps: '',
+      remotes: [],
+      note: 'Bitte per Dropdown dem passenden Raum zuordnen'
+    },
+    {
+      id: 'cmd-72',
+      phrase: 'Alexa, schalte das Arbeitslicht rechts an',
+      room: 'unassigned',
+      hub: 'Direkt Alexa',
+      scene: '',
+      steps: '',
+      remotes: [],
+      note: 'Bitte per Dropdown dem passenden Raum zuordnen'
+    },
+    {
+      id: 'cmd-73',
+      phrase: 'Alexa, schalte das Arbeitslicht rechts aus',
+      room: 'unassigned',
+      hub: 'Direkt Alexa',
+      scene: '',
+      steps: '',
+      remotes: [],
+      note: 'Bitte per Dropdown dem passenden Raum zuordnen'
+    },
+    {
+      id: 'cmd-74',
+      phrase: 'Alexa, schalte das Schranklicht an',
+      room: 'unassigned',
+      hub: 'Direkt Alexa',
+      scene: '',
+      steps: '',
+      remotes: [],
+      note: 'Bitte per Dropdown dem passenden Raum zuordnen'
+    },
+    {
+      id: 'cmd-75',
+      phrase: 'Alexa, schalte das Schranklicht aus',
+      room: 'unassigned',
+      hub: 'Direkt Alexa',
+      scene: '',
+      steps: '',
+      remotes: [],
+      note: 'Bitte per Dropdown dem passenden Raum zuordnen'
+    },
+    {
+      id: 'cmd-76',
+      phrase: 'Alexa, schalte den Steam an',
+      room: 'unassigned',
+      hub: 'Direkt Alexa',
+      scene: '',
+      steps: '',
+      remotes: [],
+      note: 'Bitte per Dropdown dem passenden Raum zuordnen'
+    },
+    {
+      id: 'cmd-77',
+      phrase: 'Alexa, schalte den Steam aus',
+      room: 'unassigned',
+      hub: 'Direkt Alexa',
+      scene: '',
+      steps: '',
+      remotes: [],
+      note: 'Bitte per Dropdown dem passenden Raum zuordnen'
     }
   ],
   remotes: [

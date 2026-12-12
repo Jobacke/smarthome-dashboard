@@ -1,6 +1,6 @@
 {
-  "version": "1.0.5",
+  "version": "1.0.6",
   "updated": "2026-12-12",
   "app": "smarthome-dashboard",
-  "notes": "Klickbares Versionsbadge in Header & Footer prüft und lädt neue Versionen sofort (inkl. Cache-Leerung & Auto-Check)"
+  "notes": "Alle 77 echten Alexa-Routinen ausgelesen, vorsortiert nach Räumen & Hubs (+ 8 unklare im Posteingang 'Noch zuordnen')"
 }
