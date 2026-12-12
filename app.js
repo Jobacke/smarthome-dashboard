@@ -1,7 +1,8 @@
-const APP_VERSION_NUM = '1.0.6';
+const APP_VERSION_NUM = '1.0.7';
 const APP_VERSION = `v${APP_VERSION_NUM}`;
 const STORAGE_KEY = 'smarthome_dashboard_data_v2';
 const THEME_KEY = 'smarthome_dashboard_theme';
+const LAYOUT_KEY = 'smarthome_dashboard_layout';
 
 const HUB_OPTIONS = [
   'Direkt Alexa',
@@ -898,6 +899,7 @@ const DEFAULT_DATA = {
 let state = loadData();
 let activeRoom = 'all';
 let activeView = 'all';
+let activeLayout = localStorage.getItem(LAYOUT_KEY) || 'cards';
 let activeHub = 'all';
 let searchQuery = '';
 
@@ -1061,6 +1063,62 @@ function renderRemoteCard(rem) {
   `;
 }
 
+function renderCommandListRow(cmd) {
+  const roomOptions = ROOMS.map(
+    (r) => `<option value="${r.id}" ${cmd.room === r.id ? 'selected' : ''}>${r.icon} ${escapeHtml(r.name)}</option>`
+  ).join('');
+
+  const hubOptions = HUB_OPTIONS.map(
+    (h) => `<option value="${escapeHtml(h)}" ${cmd.hub === h ? 'selected' : ''}>${escapeHtml(h)}</option>`
+  ).join('');
+
+  const metaParts = [];
+  if (cmd.scene) metaParts.push(`<span class="badge badge-scene">⚡ ${escapeHtml(cmd.scene)}</span>`);
+  if ((cmd.remotes || []).length > 0) {
+    metaParts.push(...cmd.remotes.map((r) => `<span class="mini-tag">📱 ${escapeHtml(r)}</span>`));
+  }
+  if (cmd.steps) metaParts.push(`<span class="list-steps-inline">${escapeHtml(cmd.steps)}</span>`);
+
+  return `
+    <div class="list-row">
+      <div class="list-main">
+        <div class="list-title" data-copy="${escapeHtml(cmd.phrase)}" title="Antippen zum Kopieren">
+          „${escapeHtml(cmd.phrase)}“
+        </div>
+        ${metaParts.length > 0 ? `<div class="list-sub">${metaParts.join('')}</div>` : ''}
+      </div>
+      <div class="list-controls">
+        <select class="assign-select" data-assign-room="${cmd.id}" aria-label="Raum zuordnen">${roomOptions}</select>
+        <select class="assign-select" data-assign-hub="${cmd.id}" aria-label="Quelle zuordnen">${hubOptions}</select>
+        <button class="card-edit-btn" data-edit-cmd="${cmd.id}">Bearbeiten</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderRemoteListRow(rem) {
+  const btnTags = (rem.buttons || [])
+    .filter(Boolean)
+    .map((b) => `<span class="mini-tag">${escapeHtml(b)}</span>`)
+    .join('');
+
+  return `
+    <div class="list-row">
+      <div class="list-main">
+        <div class="list-title">📱 ${escapeHtml(rem.name)}</div>
+        <div class="list-sub">
+          <span class="badge ${getHubBadgeClass(rem.hub)}">${escapeHtml(rem.hub)}</span>
+          ${rem.type ? `<span>${escapeHtml(rem.type)}</span>` : ''}
+          ${btnTags}
+        </div>
+      </div>
+      <div class="list-controls">
+        <button class="card-edit-btn" data-edit-rem="${rem.id}">Bearbeiten</button>
+      </div>
+    </div>
+  `;
+}
+
 function renderDashboard() {
   renderRoomBar();
 
@@ -1104,11 +1162,15 @@ function renderDashboard() {
     } else {
       if (cmds.length > 0) {
         html += `<div class="subsection-label">🗣️ Alexa-Sprachbefehle (${cmds.length})</div>`;
-        html += `<div class="cards-grid">${cmds.map(renderCommandCard).join('')}</div>`;
+        html += activeLayout === 'list'
+          ? `<div class="list-container">${cmds.map(renderCommandListRow).join('')}</div>`
+          : `<div class="cards-grid">${cmds.map(renderCommandCard).join('')}</div>`;
       }
       if (rems.length > 0) {
         html += `<div class="subsection-label">📱 Hinterlegte Fernbedienungen (${rems.length})</div>`;
-        html += `<div class="cards-grid">${rems.map(renderRemoteCard).join('')}</div>`;
+        html += activeLayout === 'list'
+          ? `<div class="list-container">${rems.map(renderRemoteListRow).join('')}</div>`
+          : `<div class="cards-grid">${rems.map(renderRemoteCard).join('')}</div>`;
       }
     }
 
@@ -1326,6 +1388,17 @@ function bindEvents() {
       document.querySelectorAll('.seg-btn').forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
       activeView = btn.dataset.view;
+      renderDashboard();
+    });
+  });
+
+  document.querySelectorAll('.layout-btn').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.layout === activeLayout);
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.layout-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeLayout = btn.dataset.layout;
+      localStorage.setItem(LAYOUT_KEY, activeLayout);
       renderDashboard();
     });
   });
