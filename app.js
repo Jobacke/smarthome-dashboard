@@ -1,4 +1,4 @@
-const APP_VERSION = 'v1.0.0';
+const APP_VERSION = 'v1.0.1';
 const STORAGE_KEY = 'smarthome_dashboard_data_v1';
 const THEME_KEY = 'smarthome_dashboard_theme';
 
@@ -474,7 +474,7 @@ function applyTheme(theme) {
   document.documentElement.setAttribute('data-theme', theme);
   document.getElementById('theme-icon').textContent = theme === 'light' ? '🌙' : '☀️';
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', theme === 'light' ? '#f4f6fb' : '#0b0f19');
+  if (meta) meta.setAttribute('content', theme === 'light' ? '#f4f6fb' : '#07090f');
 }
 
 // Event Listeners

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0b0f19" />
+  <meta name="theme-color" content="#07090f" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="SmartHome" />
@@ -11,7 +11,10 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon.svg" />
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=101" />
 </head>
 <body>
   <header class="app-header">
@@ -21,7 +24,7 @@
         <div>
           <div class="brand-title-row">
             <h1>SmartHome Dashboard</h1>
-            <span class="version-badge" id="header-version">v1.0.0</span>
+            <span class="version-badge" id="header-version">v1.0.1</span>
           </div>
           <p class="brand-subtitle">Alexa-Sprachbefehle &amp; SwitchBot-Fernbedienungen</p>
         </div>
@@ -82,7 +85,7 @@
 
   <footer class="app-footer">
     <div class="footer-inner">
-      <span>SmartHome Dashboard · <strong id="footer-version">v1.0.0</strong></span>
+      <span>SmartHome Dashboard · <strong id="footer-version">v1.0.1</strong></span>
       <span>Alle Änderungen werden lokal gespeichert · Backup jederzeit per Export/Import</span>
     </div>
   </footer>
@@ -239,6 +242,6 @@
   <!-- Toast -->
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <script src="./app.js"></script>
+  <script src="./app.js?v=101"></script>
 </body>
 </html>

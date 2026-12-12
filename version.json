@@ -1,5 +1,6 @@
 {
-  "version": "1.0.0",
+  "version": "1.0.1",
   "updated": "2026-12-12",
-  "app": "smarthome-dashboard"
+  "app": "smarthome-dashboard",
+  "notes": "Obsidian Dark Cockpit Style (passend zu board.vjbackhaus.de & Projekt-Atlas) + Google Fonts (Inter, Outfit, JetBrains Mono)"
 }
