@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=102" />
+  <link rel="stylesheet" href="./styles.css?v=103" />
 </head>
 <body>
   <header class="app-header">
@@ -24,7 +24,7 @@
         <div>
           <div class="brand-title-row">
             <h1>SmartHome Dashboard</h1>
-            <span class="version-badge" id="header-version">v1.0.2</span>
+            <span class="version-badge" id="header-version">v1.0.3</span>
           </div>
           <p class="brand-subtitle">Alexa-Sprachbefehle &amp; SwitchBot-Fernbedienungen</p>
         </div>
@@ -53,6 +53,9 @@
       <div class="add-actions">
         <button class="primary-btn" id="btn-add-command">
           <span>+ Sprachbefehl</span>
+        </button>
+        <button class="secondary-btn" id="btn-bulk-import" title="Mehrere Alexa-Befehle auf einmal einfügen">
+          <span>📥 Liste einfügen</span>
         </button>
         <button class="secondary-btn" id="btn-add-remote">
           <span>+ Fernbedienung</span>
@@ -85,7 +88,7 @@
 
   <footer class="app-footer">
     <div class="footer-inner">
-      <span>SmartHome Dashboard · <strong id="footer-version">v1.0.2</strong></span>
+      <span>SmartHome Dashboard · <strong id="footer-version">v1.0.3</strong></span>
       <span>Alle Änderungen werden lokal gespeichert · Backup jederzeit per Export/Import</span>
     </div>
   </footer>
@@ -132,10 +135,11 @@
           <textarea id="cmd-steps" rows="2" placeholder="z. B. Apple TV an → LG an → 8 Sek. → 2× Quelle"></textarea>
         </label>
 
-        <label class="field">
-          <span>Beteiligte Fernbedienungen (kommagetrennt)</span>
-          <input type="text" id="cmd-remotes" placeholder="z. B. LG Apple, Apple TV, Samsung HW 5500" />
-        </label>
+        <div class="field">
+          <span>Beteiligte Fernbedienungen (anklicken zum Zuordnen)</span>
+          <div id="cmd-remotes-picker" class="remote-picker"></div>
+          <input type="text" id="cmd-remotes" placeholder="Optional weitere (kommagetrennt)" />
+        </div>
 
         <label class="field">
           <span>Notiz (optional)</span>
@@ -239,9 +243,52 @@
     </div>
   </div>
 
+  <!-- Modal: Bulk Import Alexa Commands -->
+  <div class="modal-backdrop hidden" id="modal-bulk" role="dialog" aria-modal="true" aria-labelledby="modal-bulk-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modal-bulk-title">📥 Alexa-Sprachbefehle schnell einfügen</h2>
+        <button class="close-btn" data-close="modal-bulk" aria-label="Schließen">&times;</button>
+      </div>
+      <form id="form-bulk" class="modal-body">
+        <p class="backup-hint">
+          Füge einfach deine Alexa-Sprachbefehle ein (<strong>ein Befehl pro Zeile</strong>). Danach kannst du jeden Befehl direkt auf seiner Karte per Dropdown dem passenden Raum &amp; Hub zuordnen.
+        </p>
+
+        <label class="field">
+          <span>Sprachbefehle (1 pro Zeile) *</span>
+          <textarea id="bulk-lines" rows="7" placeholder="Alexa, Licht Küche an&#10;Alexa, Licht Bad aus&#10;Alexa, Gute Nacht&#10;Alexa, Radio an" required></textarea>
+        </label>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Zunächst ablegen in</span>
+            <select id="bulk-room"></select>
+          </label>
+          <label class="field">
+            <span>Standard-Quelle</span>
+            <select id="bulk-hub">
+              <option value="Direkt Alexa">Direkt Alexa</option>
+              <option value="SwitchBot Hub 2">SwitchBot Hub 2</option>
+              <option value="SwitchBot Hub Mini">SwitchBot Hub Mini</option>
+              <option value="Sonstiges">Sonstiges</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="modal-footer">
+          <div class="modal-footer-right">
+            <button type="button" class="ghost-btn" data-close="modal-bulk">Abbrechen</button>
+            <button type="submit" class="primary-btn">Alle importieren</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Toast -->
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <script src="./app.js?v=102"></script>
+  <script src="./app.js?v=103"></script>
 </body>
 </html>

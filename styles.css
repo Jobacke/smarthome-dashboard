@@ -339,6 +339,13 @@ html, body {
   scrollbar-width: none;
 }
 
+@media (min-width: 769px) {
+  .room-bar {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+}
+
 .room-bar::-webkit-scrollbar { display: none; }
 
 .room-pill {
@@ -571,6 +578,86 @@ html, body {
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
+}
+
+.room-pill.inbox-pill {
+  border-color: color-mix(in srgb, var(--amber) 45%, transparent);
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.room-pill.inbox-pill.active {
+  background: var(--amber);
+  color: #07090f;
+  border-color: var(--amber);
+}
+
+/* Inline Quick-Assign Bar on Command Cards */
+.card-assign-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  margin-top: auto;
+}
+
+.assign-select-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.assign-label {
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.assign-select {
+  width: 100%;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+  color: var(--text);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+}
+
+.assign-select:focus {
+  border-color: var(--accent);
+}
+
+/* Remote Picker Chips inside Modal */
+.remote-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.picker-chip {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--card);
+  color: var(--text-muted);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.picker-chip.selected {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
 }
 
 /* Footer */

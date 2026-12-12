@@ -1,6 +1,6 @@
 {
-  "version": "1.0.2",
+  "version": "1.0.3",
   "updated": "2026-12-12",
   "app": "smarthome-dashboard",
-  "notes": "CNAME für smarthome.vjbackhaus.de eingerichtet"
+  "notes": "Direkte 1-Klick-Zuordnung (Raum & Hub) auf jeder Karte, Bulk-Import für Alexa-Listen, Posteingang 'Noch zuordnen', klickbare Fernbedienungs-Auswahl und sauberer Raum-Umbruch am Mac"
 }

@@ -1,8 +1,16 @@
-const APP_VERSION = 'v1.0.2';
+const APP_VERSION = 'v1.0.3';
 const STORAGE_KEY = 'smarthome_dashboard_data_v1';
 const THEME_KEY = 'smarthome_dashboard_theme';
 
+const HUB_OPTIONS = [
+  'Direkt Alexa',
+  'SwitchBot Hub 2',
+  'SwitchBot Hub Mini',
+  'Sonstiges'
+];
+
 const ROOMS = [
+  { id: 'unassigned', name: 'Noch zuordnen', icon: '📥', defaultHub: 'Direkt Alexa', isInbox: true },
   { id: 'wohnung', name: 'Wohnung insgesamt', icon: '🏠', defaultHub: 'Direkt Alexa' },
   { id: 'wohnzimmer', name: 'Wohnzimmer', icon: '🛋️', defaultHub: 'SwitchBot Hub 2' },
   { id: 'wohlfuehlzimmer', name: 'Wohlfühlzimmer', icon: '✨', defaultHub: 'SwitchBot Hub Mini' },
@@ -269,8 +277,10 @@ function renderRoomBar() {
       : 0;
     const count = cmdCount + remCount;
 
+    if (room.isInbox && count === 0 && activeRoom !== 'unassigned') continue;
+
     html += `
-      <button class="room-pill ${activeRoom === room.id ? 'active' : ''}" data-room="${room.id}">
+      <button class="room-pill ${room.isInbox ? 'inbox-pill' : ''} ${activeRoom === room.id ? 'active' : ''}" data-room="${room.id}">
         <span>${room.icon} ${escapeHtml(room.name)}</span>
         <span class="room-count">${count}</span>
       </button>
@@ -285,6 +295,14 @@ function renderCommandCard(cmd) {
     .filter(Boolean)
     .map((r) => `<span class="mini-tag">📱 ${escapeHtml(r)}</span>`)
     .join('');
+
+  const roomOptions = ROOMS.map(
+    (r) => `<option value="${r.id}" ${cmd.room === r.id ? 'selected' : ''}>${r.icon} ${escapeHtml(r.name)}</option>`
+  ).join('');
+
+  const hubOptions = HUB_OPTIONS.map(
+    (h) => `<option value="${escapeHtml(h)}" ${cmd.hub === h ? 'selected' : ''}>${escapeHtml(h)}</option>`
+  ).join('');
 
   return `
     <article class="card">
@@ -301,6 +319,16 @@ function renderCommandCard(cmd) {
       ${cmd.steps ? `<div class="card-steps">${escapeHtml(cmd.steps)}</div>` : ''}
       ${remoteTags ? `<div class="tag-list">${remoteTags}</div>` : ''}
       ${cmd.note ? `<p class="card-note">${escapeHtml(cmd.note)}</p>` : ''}
+      <div class="card-assign-bar">
+        <label class="assign-select-wrap">
+          <span class="assign-label">Raum zuordnen</span>
+          <select class="assign-select" data-assign-room="${cmd.id}">${roomOptions}</select>
+        </label>
+        <label class="assign-select-wrap">
+          <span class="assign-label">Quelle / Hub</span>
+          <select class="assign-select" data-assign-hub="${cmd.id}">${hubOptions}</select>
+        </label>
+      </div>
     </article>
   `;
 }
@@ -341,7 +369,10 @@ function renderDashboard() {
       ? state.remotes.filter((r) => r.room === room.id && matchesHub(r) && matchesSearch(r, true))
       : [];
 
-    // Hide empty rooms only when actively searching or filtering by a specific hub
+    // Hide empty inbox always, and hide empty rooms when actively searching or filtering by hub
+    if (room.isInbox && cmds.length === 0 && rems.length === 0 && activeRoom !== 'unassigned') {
+      continue;
+    }
     if ((searchQuery || activeHub !== 'all') && cmds.length === 0 && rems.length === 0 && activeRoom === 'all') {
       continue;
     }
@@ -393,7 +424,24 @@ function renderDashboard() {
 function populateRoomSelects() {
   const options = ROOMS.map((r) => `<option value="${r.id}">${r.icon} ${escapeHtml(r.name)}</option>`).join('');
   document.getElementById('cmd-room').innerHTML = options;
-  document.getElementById('rem-room').innerHTML = options;
+  document.getElementById('rem-room').innerHTML = ROOMS.filter((r) => !r.isInbox)
+    .map((r) => `<option value="${r.id}">${r.icon} ${escapeHtml(r.name)}</option>`)
+    .join('');
+  document.getElementById('bulk-room').innerHTML = options;
+}
+
+function renderRemotePicker(selectedRemotes = []) {
+  const pickerEl = document.getElementById('cmd-remotes-picker');
+  const selectedSet = new Set(selectedRemotes);
+  const allRemoteNames = state.remotes.map((r) => r.name);
+  pickerEl.innerHTML = allRemoteNames
+    .map(
+      (name) =>
+        `<button type="button" class="picker-chip ${selectedSet.has(name) ? 'selected' : ''}" data-pick-remote="${escapeHtml(name)}">📱 ${escapeHtml(name)}</button>`
+    )
+    .join('');
+  const extraRemotes = selectedRemotes.filter((n) => !allRemoteNames.includes(n));
+  document.getElementById('cmd-remotes').value = extraRemotes.join(', ');
 }
 
 // Modals
@@ -417,7 +465,7 @@ function openCommandModal(cmd = null, presetRoom = null) {
     document.getElementById('cmd-hub').value = cmd.hub || 'SwitchBot Hub 2';
     document.getElementById('cmd-scene').value = cmd.scene || '';
     document.getElementById('cmd-steps').value = cmd.steps || '';
-    document.getElementById('cmd-remotes').value = (cmd.remotes || []).join(', ');
+    renderRemotePicker(cmd.remotes || []);
     document.getElementById('cmd-note').value = cmd.note || '';
     delBtn.classList.remove('hidden');
   } else {
@@ -428,6 +476,7 @@ function openCommandModal(cmd = null, presetRoom = null) {
     document.getElementById('cmd-room').value = roomId;
     const roomObj = ROOMS.find((r) => r.id === roomId);
     document.getElementById('cmd-hub').value = roomObj?.defaultHub || 'Direkt Alexa';
+    renderRemotePicker([]);
     delBtn.classList.add('hidden');
   }
   openModal('modal-command');
@@ -488,7 +537,78 @@ function bindEvents() {
 
   document.getElementById('btn-backup').addEventListener('click', () => openModal('modal-backup'));
   document.getElementById('btn-add-command').addEventListener('click', () => openCommandModal());
+  document.getElementById('btn-bulk-import').addEventListener('click', () => {
+    document.getElementById('form-bulk').reset();
+    document.getElementById('bulk-room').value = activeRoom !== 'all' ? activeRoom : 'unassigned';
+    openModal('modal-bulk');
+    setTimeout(() => document.getElementById('bulk-lines').focus(), 50);
+  });
   document.getElementById('btn-add-remote').addEventListener('click', () => openRemoteModal());
+
+  document.getElementById('cmd-remotes-picker').addEventListener('click', (e) => {
+    const chip = e.target.closest('[data-pick-remote]');
+    if (!chip) return;
+    chip.classList.toggle('selected');
+  });
+
+  contentEl.addEventListener('change', (e) => {
+    const roomSel = e.target.closest('[data-assign-room]');
+    if (roomSel) {
+      const cmd = state.commands.find((c) => c.id === roomSel.dataset.assignRoom);
+      if (cmd) {
+        cmd.room = roomSel.value;
+        saveData();
+        renderDashboard();
+        const rObj = ROOMS.find((r) => r.id === cmd.room);
+        showToast(`Zugeordnet: ${rObj?.icon || ''} ${rObj?.name || cmd.room}`);
+      }
+      return;
+    }
+
+    const hubSel = e.target.closest('[data-assign-hub]');
+    if (hubSel) {
+      const cmd = state.commands.find((c) => c.id === hubSel.dataset.assignHub);
+      if (cmd) {
+        cmd.hub = hubSel.value;
+        saveData();
+        renderDashboard();
+        showToast(`Quelle geändert: ${cmd.hub}`);
+      }
+    }
+  });
+
+  document.getElementById('form-bulk').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const lines = document.getElementById('bulk-lines').value
+      .split(/\r?\n/)
+      .map((l) => l.trim())
+      .filter(Boolean);
+    if (lines.length === 0) return;
+
+    const targetRoom = document.getElementById('bulk-room').value;
+    const targetHub = document.getElementById('bulk-hub').value;
+    const now = Date.now();
+
+    lines.forEach((line, i) => {
+      const phrase = /^alexa\b/i.test(line) ? line : `Alexa, ${line}`;
+      state.commands.push({
+        id: `cmd-bulk-${now}-${i}`,
+        phrase,
+        room: targetRoom,
+        hub: targetHub,
+        scene: '',
+        steps: '',
+        remotes: [],
+        note: ''
+      });
+    });
+
+    saveData();
+    activeRoom = targetRoom;
+    renderDashboard();
+    closeModal('modal-bulk');
+    showToast(`${lines.length} Sprachbefehl${lines.length === 1 ? '' : 'e'} importiert`);
+  });
 
   searchInput.addEventListener('input', (e) => {
     searchQuery = e.target.value.trim();
@@ -572,10 +692,15 @@ function bindEvents() {
       hub: document.getElementById('cmd-hub').value,
       scene: document.getElementById('cmd-scene').value.trim(),
       steps: document.getElementById('cmd-steps').value.trim(),
-      remotes: document.getElementById('cmd-remotes').value
-        .split(',')
-        .map((s) => s.trim())
-        .filter(Boolean),
+      remotes: [
+        ...Array.from(document.querySelectorAll('#cmd-remotes-picker .picker-chip.selected')).map(
+          (el) => el.dataset.pickRemote
+        ),
+        ...document.getElementById('cmd-remotes').value
+          .split(',')
+          .map((s) => s.trim())
+          .filter(Boolean)
+      ],
       note: document.getElementById('cmd-note').value.trim()
     };
 
