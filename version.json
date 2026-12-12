@@ -1,6 +1,6 @@
 {
-  "version": "1.0.3",
+  "version": "1.0.4",
   "updated": "2026-12-12",
   "app": "smarthome-dashboard",
-  "notes": "Direkte 1-Klick-Zuordnung (Raum & Hub) auf jeder Karte, Bulk-Import für Alexa-Listen, Posteingang 'Noch zuordnen', klickbare Fernbedienungs-Auswahl und sauberer Raum-Umbruch am Mac"
+  "notes": "Einheitliches Brushed-Titanium-Metallic-Icon mit 3D-Gunmetal-Lünette, Leuchtring & Präzisions-Skala (1024/512/192/180 px PNGs für Mac-Dock & iPhone)"
 }

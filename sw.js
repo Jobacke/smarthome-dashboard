@@ -1,11 +1,13 @@
-const CACHE_NAME = 'smarthome-dashboard-v1.0.3';
+const CACHE_NAME = 'smarthome-dashboard-v1.0.4';
 const ASSETS = [
   './',
   './index.html',
   './styles.css',
   './app.js',
   './manifest.json',
-  './icon.svg',
+  './icons/apple-touch-icon.png',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
   './version.json'
 ];
 
